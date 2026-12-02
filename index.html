@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phase Shifter - Phaser Pedal</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <section class="rig" aria-label="Phaser pedal">
+        <div class="source-bar">
+          <label>
+            Source
+            <select id="source">
+              <option value="demo">Demo guitar loop</option>
+              <option value="input">Live input (guitar interface / mic)</option>
+            </select>
+          </label>
+          <button id="power" class="power" type="button">Power on</button>
+        </div>
+        <p id="status" class="status" role="status">Click "Power on" to start the audio engine.</p>
+
+        <div class="pedal" id="pedal">
+          <div class="screws"><span></span><span></span></div>
+          <div class="knobs">
+            <div class="knob-wrap">
+              <div class="knob" data-param="rate" role="slider" tabindex="0" aria-label="Rate"></div>
+              <label>Rate</label>
+              <output data-for="rate"></output>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob" data-param="depth" role="slider" tabindex="0" aria-label="Depth"></div>
+              <label>Depth</label>
+              <output data-for="depth"></output>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob" data-param="feedback" role="slider" tabindex="0" aria-label="Resonance"></div>
+              <label>Resonance</label>
+              <output data-for="feedback"></output>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob" data-param="mix" role="slider" tabindex="0" aria-label="Mix"></div>
+              <label>Mix</label>
+              <output data-for="mix"></output>
+            </div>
+          </div>
+
+          <div class="stages" role="radiogroup" aria-label="Stages">
+            <span>Stages</span>
+            <button type="button" role="radio" data-stages="4" aria-checked="true">4</button>
+            <button type="button" role="radio" data-stages="6" aria-checked="false">6</button>
+            <button type="button" role="radio" data-stages="8" aria-checked="false">8</button>
+          </div>
+
+          <div class="logo">PHASE<span>SHIFTER</span></div>
+          <div class="led" id="led" aria-hidden="true"></div>
+          <button id="foot" class="foot" type="button" aria-pressed="false" aria-label="Footswitch (effect on/off)">
+            <span></span>
+          </button>
+        </div>
+
+        <canvas id="scope" width="720" height="180" aria-label="Output spectrum"></canvas>
+      </section>
+    </main>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
