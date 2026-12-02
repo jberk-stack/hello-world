@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@config '../tailwind.config.ts';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Grove Design System — Warm Ink / Paper / Terracotta
+ * Dark mode is the default root palette. Light mode is opt-in via `.light` on <html>.
+ */
+:root,
+.dark {
+  --grove-paper: #f3efe6;
+  --grove-ink: #1f1a14;
+  --grove-terracotta: #b4532a;
+
+  --background: #1f1a14;
+  --foreground: #f3efe6;
+  --card: #27211a;
+  --card-foreground: #f3efe6;
+  --popover: #2a241c;
+  --popover-foreground: #f3efe6;
+  --primary: #b4532a;
+  --primary-foreground: #f3efe6;
+  --secondary: #302920;
+  --secondary-foreground: #f3efe6;
+  --muted: #2d261e;
+  --muted-foreground: #b8afa0;
+  --accent: #362e24;
+  --accent-foreground: #f3efe6;
+  --destructive: #c44536;
+  --destructive-foreground: #f3efe6;
+  --border: #3e362c;
+  --input: #3e362c;
+  --ring: #b4532a;
+  --radius: 0.5rem;
+}
+
+.light {
+  --background: #f3efe6;
+  --foreground: #1f1a14;
+  --card: #ebe5d8;
+  --card-foreground: #1f1a14;
+  --popover: #f3efe6;
+  --popover-foreground: #1f1a14;
+  --primary: #b4532a;
+  --primary-foreground: #f3efe6;
+  --secondary: #e4ddd0;
+  --secondary-foreground: #1f1a14;
+  --muted: #e6dfd2;
+  --muted-foreground: #5e5548;
+  --accent: #ded6c7;
+  --accent-foreground: #1f1a14;
+  --destructive: #b43628;
+  --destructive-foreground: #f3efe6;
+  --border: #d4cbb9;
+  --input: #d4cbb9;
+  --ring: #b4532a;
+}
+
+@theme inline {
+  --color-paper: var(--grove-paper);
+  --color-ink: var(--grove-ink);
+  --color-terracotta: var(--grove-terracotta);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings:
+      'cv02',
+      'cv03',
+      'cv04',
+      'cv11';
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

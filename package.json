@@ -1,0 +1,38 @@
+{
+  "name": "grove",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted multi-agent orchestration control plane for long-lived Grok Bots sharing a persistent computer and hybrid memory substrate.",
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @grove/api --filter @grove/web dev",
+    "dev:api": "pnpm --filter @grove/api dev",
+    "dev:web": "pnpm --filter @grove/web dev",
+    "build": "pnpm -r --workspace-concurrency=2 build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @grove/db db:generate",
+    "db:migrate": "pnpm --filter @grove/db db:migrate",
+    "db:push": "pnpm --filter @grove/db db:push",
+    "db:studio": "pnpm --filter @grove/db db:studio"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-svelte": "^4.2.0",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
