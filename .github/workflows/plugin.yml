@@ -1,0 +1,51 @@
+name: plugin
+
+on:
+  push:
+    paths: ['plugin/**', 'src/phaser-dsp.js', '.github/workflows/plugin.yml']
+  pull_request:
+    paths: ['plugin/**', 'src/phaser-dsp.js', '.github/workflows/plugin.yml']
+
+jobs:
+  dsp-linux:
+    name: DSP tests (C++ and JS parity)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: cmake -S plugin -B build -DPHASER_BUILD_PLUGIN=OFF
+      - run: cmake --build build
+      - run: ctest --test-dir build --output-on-failure
+
+  au-macos:
+    name: Build AU + VST3 on macOS and validate with auval
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configure
+        run: cmake -S plugin -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release -j 4
+      - name: Unit and processor tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Validate the Audio Unit with auval
+        run: |
+          ls -la ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar 2>/dev/null || true
+          auval -a | grep -i Pdlb
+          auval -v aufx Phsr Pdlb
+      - name: Package
+        run: |
+          mkdir dist
+          cp -R "build/PhaseShifter_artefacts/Release/AU/Phase Shifter.component" dist/
+          cp -R "build/PhaseShifter_artefacts/Release/VST3/Phase Shifter.vst3" dist/
+          ditto -c -k --keepParent dist PhaseShifter-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhaseShifter-macOS
+          path: PhaseShifter-macOS.zip
