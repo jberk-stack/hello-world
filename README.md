@@ -13,6 +13,10 @@ npm test         # DSP unit tests (Node 20+)
 Open the page, click **Power on**, and pick a source. For live playing use headphones and a
 low-latency audio interface; echo cancellation, noise suppression and AGC are disabled on the input.
 
+## Use it in Logic Pro
+
+The same phaser is also available as an Audio Unit / VST3 plugin: see [plugin/README.md](plugin/README.md).
+
 ## Controls
 
 | Control | Effect |
