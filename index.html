@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MIRAGE — Analog Modulation</title>
+    <meta
+      name="description"
+      content="A boutique analog modulation pedal. Chorus, flanger, phaser, tremolo, vibrato, and univibe — drag the knobs, stomp the switch, listen."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="hud">
+      <div class="hud-brand">
+        <span class="hud-mark">FIELD AUDIO</span>
+        <h1>MIRAGE</h1>
+        <p>Analog modulation on the bench. Drag knobs. Stomp the switch.</p>
+      </div>
+      <p class="hud-status" id="status" aria-live="polite">Chorus · bypassed · silent</p>
+    </header>
+
+    <main class="stage">
+      <section class="pedal-wrap" aria-label="Mirage modulation pedal">
+        <div class="cable cable-in" aria-hidden="true"></div>
+        <div class="cable cable-out" aria-hidden="true"></div>
+
+        <article class="pedal" id="pedal">
+          <span class="screw screw-tl" aria-hidden="true"></span>
+          <span class="screw screw-tr" aria-hidden="true"></span>
+          <span class="screw screw-bl" aria-hidden="true"></span>
+          <span class="screw screw-br" aria-hidden="true"></span>
+
+          <div class="jack-row">
+            <div class="jack">
+              <span class="jack-nut"></span>
+              <span class="jack-hole"></span>
+              <span class="jack-label">IN</span>
+            </div>
+            <div class="dc-jack">
+              <span class="dc-hole"></span>
+              <span class="jack-label">9V</span>
+            </div>
+            <div class="jack">
+              <span class="jack-nut"></span>
+              <span class="jack-hole"></span>
+              <span class="jack-label">OUT</span>
+            </div>
+          </div>
+
+          <div class="knob-grid">
+            <div class="knob" data-param="rate">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div
+                class="knob-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Rate"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="42"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap">
+                  <span class="knob-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">RATE</span>
+            </div>
+
+            <div class="knob" data-param="depth">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div
+                class="knob-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Depth"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="62"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap">
+                  <span class="knob-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">DEPTH</span>
+            </div>
+
+            <div class="knob" data-param="mix">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div
+                class="knob-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Mix"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="55"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap">
+                  <span class="knob-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">MIX</span>
+            </div>
+
+            <div class="knob" data-param="feed">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div
+                class="knob-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Feedback"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="22"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap">
+                  <span class="knob-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">FEED</span>
+            </div>
+
+            <div class="knob" data-param="tone">
+              <div class="knob-ticks" aria-hidden="true"></div>
+              <div
+                class="knob-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Tone"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="64"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap">
+                  <span class="knob-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">TONE</span>
+            </div>
+
+            <div class="knob knob-mode">
+              <div
+                class="knob-dial mode-dial"
+                role="slider"
+                tabindex="0"
+                aria-label="Mode"
+                aria-valuemin="0"
+                aria-valuemax="5"
+                aria-valuenow="0"
+                aria-valuetext="Chorus"
+              >
+                <div class="knob-skirt"></div>
+                <div class="knob-cap mode-cap">
+                  <span class="knob-pointer mode-pointer"></span>
+                </div>
+              </div>
+              <span class="knob-name">MODE</span>
+            </div>
+          </div>
+
+          <div class="mode-legend" id="modeLegend" role="listbox" aria-label="Modulation mode">
+            <button type="button" role="option" data-mode="0" aria-selected="true">CHO</button>
+            <button type="button" role="option" data-mode="1" aria-selected="false">FLA</button>
+            <button type="button" role="option" data-mode="2" aria-selected="false">PHA</button>
+            <button type="button" role="option" data-mode="3" aria-selected="false">TRE</button>
+            <button type="button" role="option" data-mode="4" aria-selected="false">VIB</button>
+            <button type="button" role="option" data-mode="5" aria-selected="false">VIBE</button>
+          </div>
+
+          <div class="mid-row">
+            <div class="wave-block">
+              <div class="wave-labels" aria-hidden="true">
+                <span>SIN</span>
+                <span>TRI</span>
+                <span>SQR</span>
+              </div>
+              <button
+                class="toggle"
+                id="waveToggle"
+                type="button"
+                aria-label="LFO waveform"
+                data-wave="sine"
+              >
+                <span class="toggle-base"></span>
+                <span class="toggle-bat"></span>
+              </button>
+              <span class="knob-name">WAVE</span>
+            </div>
+
+            <div class="led-block">
+              <div class="led-bezel">
+                <div class="led" id="led" data-on="false"></div>
+              </div>
+              <span class="knob-name">STATUS</span>
+            </div>
+          </div>
+
+          <button
+            class="footswitch"
+            id="footswitch"
+            type="button"
+            aria-pressed="false"
+            aria-label="Bypass. Effect is off."
+          >
+            <span class="fs-nut"></span>
+            <span class="fs-cap"></span>
+          </button>
+
+          <footer class="pedal-brand">
+            <strong>MIRAGE</strong>
+            <span>analog modulation</span>
+            <em>true bypass · field audio · no. 014</em>
+          </footer>
+        </article>
+      </section>
+
+      <aside class="rack" aria-label="Bench controls">
+        <div class="scope-card">
+          <div class="scope-head">
+            <span>LFO</span>
+            <span id="scopeRate">0.74 Hz</span>
+          </div>
+          <canvas id="scope" width="320" height="120" aria-hidden="true"></canvas>
+        </div>
+
+        <div class="transport">
+          <button class="rack-btn" id="playBtn" type="button">Play riff</button>
+          <button class="rack-btn ghost" id="micBtn" type="button">Use mic</button>
+        </div>
+
+        <label class="vol">
+          <span>Master</span>
+          <input id="master" type="range" min="0" max="100" value="72" />
+        </label>
+
+        <ul class="hints">
+          <li>Drag knobs vertically, or use the arrow keys.</li>
+          <li>Click the footswitch to engage. Spacebar works too.</li>
+          <li>Mode snaps: chorus, flanger, phaser, tremolo, vibrato, univibe.</li>
+          <li>Mic needs permission. The riff is a built-in plucked line.</li>
+        </ul>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
