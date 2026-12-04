@@ -18,5 +18,3 @@ export const GROVE_COLORS = {
   warning: '#c98a32',
   danger: '#c44536',
 } as const;
-
-export type GroveColorToken = keyof typeof GROVE_COLORS;

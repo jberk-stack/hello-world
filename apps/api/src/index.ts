@@ -26,8 +26,6 @@ app.get('/health', (c) =>
   })
 );
 
-export type GroveApiApp = typeof app;
-
 if (import.meta.main) {
   Bun.serve({
     hostname: env.API_HOST,

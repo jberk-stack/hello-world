@@ -9,10 +9,6 @@ const config = {
       out: 'build',
       precompress: true,
     }),
-    alias: {
-      $components: 'src/lib/components',
-      $ui: 'src/lib/components/ui',
-    },
   },
 };
 
